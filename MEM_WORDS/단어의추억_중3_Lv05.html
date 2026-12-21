@@ -868,6 +868,56 @@
     font-variant-numeric:tabular-nums;
   }
   .timer-pill b{color:var(--text-on-dark);font-weight:700;}
+  /* ── 시트 연동: 학생 정보 / 청취 진행 / 결과 제출 ── */
+  .student-box{display:flex;gap:8px;width:100%;margin:4px 0 6px;}
+  .stu-input,.stu-select{flex:1;min-width:0;padding:12px 14px;border-radius:var(--radius-sm);border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.08);color:var(--text);font-size:1rem;font-family:inherit;}
+  .stu-select{flex:0 0 118px;cursor:pointer;}
+  .stu-select option{background:var(--bg-card);color:var(--text);}
+  .stu-input:focus,.stu-select:focus{outline:none;border-color:var(--grade);box-shadow:0 0 0 3px var(--grade-soft);}
+  .student-hint{color:var(--accent-light);font-size:.8rem;margin-bottom:8px;text-align:center;}
+  .listen-box{width:100%;background:var(--bg-card);border:1px solid rgba(148,163,184,.12);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:10px;}
+  .listen-row{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--text-muted);}
+  .listen-row b{color:var(--grade);font-weight:700;}
+  .listen-track{height:7px;border-radius:100px;background:rgba(148,163,184,.16);margin:8px 0 6px;overflow:hidden;}
+  .listen-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--grade),var(--accent));transition:width .35s ease;}
+  .listen-note{font-size:.74rem;color:var(--text-muted);line-height:1.55;}
+  .listen-counter{display:block;width:fit-content;margin:0 auto 10px;padding:6px 14px;border-radius:100px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--accent-light);font-size:.78rem;font-weight:700;}
+  .listen-counter.full{background:var(--grade-soft);border-color:rgba(16,185,129,.45);color:var(--grade);}
+  .guard-overlay{position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.88);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:22px;}
+  .guard-box{background:var(--bg-card);border:1px solid rgba(245,158,11,.45);border-radius:var(--radius-lg);padding:22px 20px 18px;max-width:340px;width:100%;box-shadow:var(--shadow-xl);text-align:center;}
+  .guard-title{font-weight:800;font-size:1.02rem;color:var(--accent-light);margin-bottom:8px;}
+  .guard-desc{font-size:.86rem;color:var(--text-muted);line-height:1.65;margin-bottom:18px;}
+  .guard-desc b{color:var(--text);}
+  .guard-actions{display:flex;flex-direction:column;gap:8px;}
+  .guard-btn{padding:13px 16px;border-radius:var(--radius-sm);font-size:.95rem;font-weight:700;font-family:inherit;cursor:pointer;}
+  .guard-btn.cancel{background:linear-gradient(135deg,var(--grade),#059669);color:#fff;}
+  .guard-btn.ok{background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.30);color:var(--text-muted);}
+  html,body{overscroll-behavior-y:none;}
+  #main{overscroll-behavior:contain;}
+  .study-clock-hint{display:block;width:fit-content;margin:-4px auto 10px;font-size:.74rem;color:var(--text-muted);text-align:center;}
+  .achieve-breakdown{font-size:.78rem;color:var(--text-muted);margin:2px 0 6px;line-height:1.6;}
+  .achieve-breakdown .warn{color:var(--accent-light);}
+  .retry-nudge{font-size:.82rem;color:var(--accent-light);margin:6px 0 2px;line-height:1.55;}
+  .submit-box{width:100%;margin:12px 0 2px;}
+  .start-btn.submit-result{background:linear-gradient(135deg,var(--info),#2563eb);color:#fff;}
+  .submit-status{min-height:18px;font-size:.8rem;color:var(--text-muted);margin-top:6px;text-align:center;}
+  .submit-status.ok{color:var(--grade);}
+  .submit-status.err{color:var(--danger);}
+  .quiz-prompt .lis-btn.adv-hint{font-size:.88rem;padding:11px 20px;min-height:42px;justify-content:center;
+    background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);box-shadow:0 5px 16px rgba(99,102,241,.32);}
+  .quiz-prompt .lis-btn.adv-hint:hover{box-shadow:0 9px 24px rgba(99,102,241,.4);}
+  /* 긴 단어가 칸을 넘어가지 않도록 — 단어 중간은 절대 자르지 않는다 */
+  .face.front .word{width:100%;max-width:100%;align-self:stretch;
+    word-break:keep-all;overflow-wrap:normal;hyphens:none;}
+  .quiz-prompt .qword{width:100%;max-width:100%;
+    word-break:keep-all;overflow-wrap:normal;hyphens:none;}
+  /* 앞면 발음 버튼 — 뒷면 아이콘용 .speak-btn 규칙에 덮여 세로로 찌그러지던 것 복구 */
+  #speakBtn{width:auto;height:auto;flex:0 0 auto;padding:10px 18px;margin-right:0;
+    font-size:.88rem;line-height:1.2;min-height:40px;white-space:nowrap;gap:6px;
+    border-radius:var(--radius-sm);align-self:center;}
+  /* 결과 화면 틀린 단어 목록 */
+  .wrong-words{font-size:14px !important;line-height:1.7;}
+  .wrong-words b{font-size:14px;letter-spacing:.01em;}
 </style>
 </head>
 <body>
@@ -968,6 +1018,245 @@ const MAXSTREAK_KEY = "wdr-maxstreak";
 const lsGet = (k,def)=>{ try{const v=localStorage.getItem(k);return v==null?def:JSON.parse(v);}catch(e){return def;} };
 const lsSet = (k,v)=>{ try{localStorage.setItem(k, JSON.stringify(v));}catch(e){} };
 
+/* ===========================================================
+   결과 전송 · 학생 정보 · 청취 트래킹 (remword 연동 알고리즘 이식)
+   =========================================================== */
+const STUDENT_KEY   = "wdr-student-info";     // 모든 챕터 공통 {name, grade}
+const LISTEN_KEY    = KEY + ":listened";      // 챕터별 청취 완료 키 목록
+const BASIC_SUM_KEY = KEY + ":basicSummary";  // 기본단계 요약(심화 제출 시 동봉)
+const RESULT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwtCbmK27aUNhZ-Qfn0Z5fil8eIGtCHXH3oiJwwwRMZDkPpzsGzTZc7vS4DHucTNs8Pjw/exec";
+const GRADES = ["중1","중2","중3","고1","고2","고3"];
+const BASIC_QUIZ_WEIGHT   = 0.7;  // 기본 성취율 중 문제 정답률 비중
+const BASIC_LISTEN_WEIGHT = 0.3;  // 기본 성취율 중 청취 완료율 비중
+const TEST_LABEL = (DATA.chapter && (DATA.chapter.title || DATA.chapter.id)) || ((DATA.grade||"") + " Lv." + ((DATA.chapter && DATA.chapter.index) || ""));
+
+/* ── 학생 정보 ── */
+function saveStudent(){ lsSet(STUDENT_KEY, { name:(state.student.name||"").trim(), grade:state.student.grade||"" }); }
+function studentReady(){ return !!((state.student.name||"").trim() && state.student.grade); }
+function initStudent(){
+  if(!state.student.grade && GRADES.indexOf(DATA.grade) >= 0) state.student.grade = DATA.grade;
+}
+
+/* ── 청취 트래킹: 카드 앞면 발음 + 예문 스피커 ── */
+function listenTargets(){
+  const keys = [];
+  for(const w of DATA.newWords){
+    keys.push("w:" + w.id);
+    if(w.ex && w.ex[0] && w.ex[0].en) keys.push("ex:" + w.id);
+  }
+  return keys;
+}
+function listenProgress(){
+  const targets = listenTargets();
+  let done = 0;
+  for(const k of targets){ if(state.listened.has(k)) done++; }
+  return { done:done, target:targets.length, pct: targets.length ? Math.round(done/targets.length*100) : 100 };
+}
+function markListened(key){
+  if(!key || state.listened.has(key)) return;
+  state.listened.add(key);
+  lsSet(LISTEN_KEY, [...state.listened]);
+  const el = document.getElementById("listenCounter");
+  if(el){
+    const lp = listenProgress();
+    el.innerHTML = "🔊 청취 <b>" + lp.done + "</b> / " + lp.target + " · " + lp.pct + "%";
+    el.classList.toggle("full", lp.done >= lp.target);
+  }
+  if(refreshBasicUnlock()){
+    try{ toast("🎯 기본 90% 달성 — 심화단계 해금!", "big"); }catch(e){}
+  }
+}
+
+/* ===========================================================
+   안전장치 — 진행 중인 학습이 한 번에 초기화되지 않도록
+   폰 이전(뒤로가기) 버튼 · 당겨서 새로고침 · 홈 버튼 모두 확인을 한 번 거친다
+   =========================================================== */
+let guardArmed = false;
+function sessionInProgress(){
+  if(state.phase === "quiz") return true;
+  if(state.phase === "study") return !!state.studyStarted;  // 아직 아무것도 안 했으면 지킬 게 없다
+  if(state.phase === "result") return !state.submitted;     // 제출 전 결과는 날리지 않는다
+  return false;
+}
+function pushGuardState(){ try{ history.pushState({ wdr: Date.now() }, "", location.href); }catch(e){} }
+function armExitGuard(){
+  if(guardArmed) return;
+  guardArmed = true;
+  pushGuardState();
+}
+function exitToHome(){
+  if(state.tickHandle) clearInterval(state.tickHandle);
+  state.studyStarted = false;
+  state.startTime = 0;
+  const tv = document.getElementById("timerVal");
+  if(tv) tv.textContent = "00:00";
+  renderHome();
+}
+function showExitGuard(onConfirm){
+  const old = document.getElementById("guardOverlay");
+  if(old) old.remove();
+  const atResult = state.phase === "result";
+  const stageName = state.quizType === "advanced" ? "심화단계" : "기본단계";
+  const wrap = document.createElement("div");
+  wrap.id = "guardOverlay";
+  wrap.className = "guard-overlay";
+  wrap.innerHTML =
+      '<div class="guard-box">'
+    +   '<div class="guard-title">' + (atResult ? "⚠️ 결과가 아직 제출되지 않았습니다" : "⚠️ 진행 중인 학습이 초기화됩니다") + '</div>'
+    +   '<div class="guard-desc">' + (atResult
+          ? ('지금 나가면 이번 <b>' + stageName + '</b> 결과가 선생님께 전송되지 않습니다.<br>먼저 <b>📤 결과 제출</b>을 눌러주세요.')
+          : ('지금 나가면 <b>' + stageName + '</b>의 진행 상황과 공부 시간이 모두 사라지고 처음부터 다시 시작해야 합니다.<br>정말 나가시겠어요?')) + '</div>'
+    +   '<div class="guard-actions">'
+    +     '<button type="button" class="guard-btn cancel" id="guardCancel">' + (atResult ? "취소 · 결과 제출하기" : "취소 · 계속 학습하기") + '</button>'
+    +     '<button type="button" class="guard-btn ok" id="guardOk">확인 · 나가기</button>'
+    +   '</div>'
+    + '</div>';
+  document.body.appendChild(wrap);
+  const close = function(){ wrap.remove(); };
+  document.getElementById("guardCancel").addEventListener("click", close);
+  document.getElementById("guardOk").addEventListener("click", function(){ close(); if(onConfirm) onConfirm(); });
+  wrap.addEventListener("click", function(e){ if(e.target === wrap) close(); });
+}
+/* 폰 이전 버튼 — history 항목을 되돌려 놓고 확인창을 띄운다 */
+window.addEventListener("popstate", function(){
+  if(!sessionInProgress()) return;
+  pushGuardState();
+  showExitGuard(function(){ guardArmed = false; exitToHome(); });
+});
+/* 당겨서 새로고침 · 탭 닫기 — 브라우저 기본 확인창 */
+window.addEventListener("beforeunload", function(e){
+  if(!sessionInProgress()) return;
+  e.preventDefault();
+  e.returnValue = "";
+  return "";
+});
+
+/* ── 공부 시간: 기본단계 카드 설명을 처음 클릭한 순간부터 카운트 ── */
+function beginStudyClock(){
+  if(state.studyStarted) return;
+  state.studyStarted = true;
+  state.startTime = Date.now();
+  startTimer();
+  const hint = document.getElementById("studyClockHint");
+  if(hint) hint.remove();
+}
+
+/* ── 기본단계 요약: localStorage가 막힌 환경(file:/data: URL)을 위한 메모리 폴백 ── */
+let basicSummaryMem = null;
+function setBasicSummary(o){ basicSummaryMem = o; lsSet(BASIC_SUM_KEY, o); }
+function getBasicSummary(){ return lsGet(BASIC_SUM_KEY, null) || basicSummaryMem; }
+
+/* ── 기본단계 성취율 재계산 ──
+   결과 화면을 떠난 뒤 카드로 돌아가 스피커를 더 들어도 성취율이 즉시 반영된다.
+   기본 퀴즈를 아직 풀지 않았으면 null. */
+function basicAchievePct(){
+  const b = getBasicSummary();
+  let quizPct = null;
+  if(b && typeof b.quizPct === "number") quizPct = b.quizPct;
+  else if(b && b.total) quizPct = Math.round(b.correct / b.total * 100);
+  else {
+    const last = lsGet(KEY + ":lastResult", null);
+    if(last && last.total) quizPct = Math.round(last.correct / last.total * 100);
+  }
+  if(quizPct == null) return null;
+  return Math.round(quizPct * BASIC_QUIZ_WEIGHT + listenProgress().pct * BASIC_LISTEN_WEIGHT);
+}
+/* ── 교사·테스트용 우회 해금: 이름이 sean 이면 심화단계가 바로 열린다 ──
+   저장된 달성 기록(basicThresholdPassed)은 건드리지 않는 실시간 판정이라
+   이름을 지우면 즉시 원래 상태로 돌아간다. */
+const BYPASS_NAMES = ["sean"];
+function isBypassUser(){
+  return BYPASS_NAMES.indexOf((state.student.name || "").trim().toLowerCase()) >= 0;
+}
+function advUnlocked(){ return !!state.basicThresholdPassed || isBypassUser(); }
+function advDescText(){
+  if(isBypassUser()) return "🔑 테스트 모드 — 바로 진입 가능";
+  return state.basicThresholdPassed ? "콜로케이션 영작 + 예문 빈칸 채우기" : "🔒 기본단계 90% 이상 달성 후 해금";
+}
+function advUnlockText(){
+  if(isBypassUser()) return "🔑 테스트 모드 해금";
+  const p = basicAchievePct();
+  if(state.basicThresholdPassed) return "🔓 해금" + (p == null ? "" : " · 성취율 " + p + "%");
+  return p == null ? "🔒 기본단계 먼저 완료" : "🔒 현재 " + p + "% · 90% 필요";
+}
+
+/* 90% 이상이면 심화 해금(한 번 열리면 유지). 이번에 새로 열렸으면 true */
+function refreshBasicUnlock(){
+  if(state.basicThresholdPassed) return false;
+  const p = basicAchievePct();
+  if(p != null && p >= 90){
+    state.basicThresholdPassed = true;
+    lsSet(KEY + ":basic_90pct", true);
+    return true;
+  }
+  return false;
+}
+
+/* ── 날짜 포맷 (remword 시트 호환) ── */
+function fmtDateTime(d){
+  d = d || new Date();
+  const p = n => (n < 10 ? "0" : "") + n;
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+/* ── 구글시트 전송 ── */
+function sendResultToSheet(payload, btnEl, statusEl){
+  if(!RESULT_WEBAPP_URL){
+    if(statusEl){ statusEl.className = "submit-status err"; statusEl.textContent = "⚠️ 구글시트 연동이 설정되어 있지 않습니다."; }
+    return;
+  }
+  if(btnEl) btnEl.disabled = true;
+  if(statusEl){ statusEl.className = "submit-status"; statusEl.textContent = "저장 중..."; }
+  fetch(RESULT_WEBAPP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  })
+  .then(function(){
+    if(statusEl){ statusEl.className = "submit-status ok"; statusEl.textContent = "✅ 저장 완료 (" + fmtDateTime(new Date()) + ")"; }
+    if(btnEl){ btnEl.disabled = false; btnEl.textContent = "📤 다시 제출"; }
+    state.submitted = true;
+  })
+  .catch(function(){
+    if(statusEl){ statusEl.className = "submit-status err"; statusEl.textContent = "❌ 저장 실패 — 네트워크를 확인하고 다시 눌러주세요."; }
+    if(btnEl) btnEl.disabled = false;
+  });
+}
+
+function submitResult(r){
+  const btn = document.getElementById("submitResultBtn");
+  const st  = document.getElementById("submitStatus");
+  if(!studentReady()){
+    if(st){ st.className = "submit-status err"; st.textContent = "⚠️ 홈 화면에서 이름과 학년을 먼저 입력해 주세요."; }
+    return;
+  }
+  const b = getBasicSummary();
+  // 기본%는 제출 시점의 청취율로 다시 계산한다 — 퀴즈 후 스피커를 더 들었으면 그 값이 반영되어야
+  // 홈 화면의 성취율 표시와 시트 기록이 어긋나지 않는다.
+  const basicPct = (basicAchievePct() != null) ? basicAchievePct() : (b ? b.pct : "");
+  const totalStudy = (state.cardElapsed||0) + (state.basicElapsed||0) + (state.advElapsed||0);
+  const payload = {
+    "이름": (state.student.name||"").trim(),
+    "학년": state.student.grade || "",
+    "테스트명": TEST_LABEL,
+    "날짜시각": fmtDateTime(new Date()),
+    "플래쉬카드시간": fmtTime(b ? (b.cardElapsed||0) : (state.cardElapsed||0)),
+    "기본달성": b ? (b.correct + "/" + b.total) : "",
+    "기본%": basicPct,
+    "기본오답재도전": b ? ((b.retryCorrect||0) + "/" + (b.retryTotal||0)) : "",
+    "기본시간": b ? fmtTime(b.elapsed||0) : "",
+    "심화달성": r.isAdv ? (r.correct + "/" + r.total) : "",
+    "심화%": r.isAdv ? r.pct : "",
+    "심화오답재도전": r.isAdv ? ((state.retryCorrect||0) + "/" + (state.retryTotal||0)) : "",
+    "심화시간": r.isAdv ? fmtTime(r.elapsed) : "",
+    "총공부시간": fmtTime(totalStudy),
+    "청취달성": r.listenDone + "/" + r.listenTarget,
+    "청취%": r.listenPct,
+    "재도전라운드": state.roundNo
+  };
+  sendResultToSheet(payload, btn, st);
+}
+
 /* ---------- STATE ---------- */
 const state = {
   phase: "home",          // home | study | quiz | result
@@ -993,6 +1282,21 @@ const state = {
   quizCorrect: 0,
   quizWrongIds: new Set(),
   quizWrongItems: [],     // 틀린 문제 원본(재도전용)
+  // ── 누적 달성률 (오답 재도전 시 분모 고정 · 정답 누적) ──
+  cumTotal: 0,
+  cumCorrect: 0,
+  roundNo: 1,
+  retryCorrect: 0,
+  retryTotal: 0,
+  // ── 단계별 소요 시간 ──
+  cardElapsed: 0,
+  basicElapsed: 0,
+  advElapsed: 0,
+  // ── 학생 정보 / 청취 / 제출 ──
+  student: lsGet(STUDENT_KEY, { name:"", grade:"" }),
+  listened: new Set(lsGet(LISTEN_KEY, [])),
+  submitted: false,
+  studyStarted: false,
   quizCurrent: null,
   quizAnswered: false,
   // sound
@@ -1359,6 +1663,7 @@ function startTimer(){
   if(state.tickHandle) clearInterval(state.tickHandle);
   state.tickHandle = setInterval(()=>{
     if(state.phase === "result"){ clearInterval(state.tickHandle); return; }
+    if(!state.startTime){ document.getElementById("timerVal").textContent = "00:00"; return; }
     const el = Date.now() - state.startTime + (state.sessionElapsedBase || 0);
     document.getElementById("timerVal").textContent = fmtTime(el);
   }, 1000);
@@ -1407,6 +1712,11 @@ function renderHome(){
   renderHeader();
   const main = document.getElementById("main");
   const studiedBefore = Object.keys(state.wordStats).length > 0;
+  guardArmed = false;
+  refreshBasicUnlock();
+  const achPct = basicAchievePct();
+  const lpHome = listenProgress();
+  const stuOk = studentReady();
   main.innerHTML = `
     <div class="home">
       <span class="badge-mini">중3 · Lv.5</span>
@@ -1419,20 +1729,36 @@ function renderHome(){
         <div class="row"><span>기본 퀴즈</span><b>15문항</b></div>
         <div class="row"><span>예상 소요</span><b>15~20분</b></div>
         <div class="row"><span>기본 클리어</span><span>${state.chapterCleared ? "✅ 완료" : "—"}</span></div>
-        <div class="row"><span>심화 해금</span><span>${state.basicThresholdPassed ? "🔓 해금 (기본 90%+)" : "🔒 기본 90%+ 달성 필요"}</span></div>
+        <div class="row"><span>심화 해금</span><span id="advUnlockRow">${advUnlockText()}</span></div>
         <div class="row"><span>심화 클리어</span><span>${state.advancedCleared ? "🏆 완료" : "—"}</span></div>
       </div>
 
+      <div class="student-box">
+        <input type="text" id="stuName" class="stu-input" placeholder="이름" maxlength="20" autocomplete="off" value="${escape(state.student.name||"")}">
+        <select id="stuGrade" class="stu-select">
+          <option value="" ${state.student.grade ? "" : "selected"} disabled>학년 선택</option>
+          ${GRADES.map(g=>`<option value="${g}" ${state.student.grade===g?"selected":""}>${g}</option>`).join("")}
+        </select>
+      </div>
+      <div class="student-hint" id="stuHint" style="${stuOk?"display:none":""}">먼저 이름과 학년을 입력해야 학습을 시작할 수 있어요.</div>
+
+      <div class="listen-box">
+        <div class="listen-row"><span>🔊 청취 완료</span><b>${lpHome.done} / ${lpHome.target} · ${lpHome.pct}%</b></div>
+        <div class="listen-track"><div class="listen-fill" style="width:${lpHome.pct}%"></div></div>
+        <div class="listen-note">기본단계 성취율 = 문제 정답률 70% + 청취 완료율 30%<br>단어 발음과 예문을 모두 들어야 90%에 도달할 수 있어요.</div>
+        ${(!advUnlocked() && achPct!=null) ? `<div class="listen-note" style="color:var(--accent-light);margin-top:6px;">현재 기본 성취율 <b>${achPct}%</b> — 스피커를 더 들으면 90%에 도달해 심화단계가 열려요.</div>` : ""}
+      </div>
+
       <div class="stage-picker">
-        <button class="stage-btn basic" id="startBasicBtn">
+        <button class="stage-btn basic" id="startBasicBtn" ${stuOk ? "" : "disabled"}>
           <span class="ic">📚</span>
           <span class="ttl">기본단계</span>
           <span class="desc">카드 40장 → 미니퀴즈 15문항</span>
         </button>
-        <button class="stage-btn advanced" id="startAdvancedBtn" ${state.basicThresholdPassed ? "" : "disabled"}>
+        <button class="stage-btn advanced" id="startAdvancedBtn" ${(advUnlocked() && stuOk) ? "" : "disabled"}>
           <span class="ic">🎯</span>
           <span class="ttl">심화단계</span>
-          <span class="desc">${state.basicThresholdPassed ? "콜로케이션 영작 + 예문 빈칸 채우기" : "🔒 기본단계 90% 이상 달성 후 해금"}</span>
+          <span class="desc">${advDescText()}</span>
         </button>
       </div>
 
@@ -1442,13 +1768,15 @@ function renderHome(){
     </div>
   `;
   document.getElementById("startBasicBtn").addEventListener("click", ()=>{
+    if(!studentReady()){ alert("이름과 학년을 먼저 입력해 주세요."); return; }
     getAC();
     state.quizType = "basic";
     startStudy();
   });
   const advBtn = document.getElementById("startAdvancedBtn");
   advBtn.addEventListener("click", ()=>{
-    if(!state.basicThresholdPassed){
+    if(!studentReady()){ alert("이름과 학년을 먼저 입력해 주세요."); return; }
+    if(!advUnlocked()){
       alert("기본단계에서 90% 이상 달성해야 심화단계가 해금됩니다.");
       return;
     }
@@ -1456,6 +1784,28 @@ function renderHome(){
     state.quizType = "advanced";
     startAdvanced();
   });
+  const nameEl  = document.getElementById("stuName");
+  const gradeEl = document.getElementById("stuGrade");
+  if(nameEl)  nameEl.addEventListener("input",   ()=>{ state.student.name  = nameEl.value;  saveStudent(); syncStartButtons(); });
+  if(gradeEl) gradeEl.addEventListener("change", ()=>{ state.student.grade = gradeEl.value; saveStudent(); syncStartButtons(); });
+  syncStartButtons();
+}
+
+/* 이름·학년 입력 상태에 따라 시작 버튼 활성화 (리렌더 없이 갱신) */
+function syncStartButtons(){
+  const ok = studentReady();
+  const b = document.getElementById("startBasicBtn");
+  const a = document.getElementById("startAdvancedBtn");
+  const h = document.getElementById("stuHint");
+  if(b) b.disabled = !ok;
+  if(a){
+    a.disabled = !(ok && advUnlocked());
+    const d = a.querySelector(".desc");
+    if(d) d.textContent = advDescText();
+  }
+  const row = document.getElementById("advUnlockRow");
+  if(row) row.textContent = advUnlockText();
+  if(h) h.style.display = ok ? "none" : "";
 }
 
 /* ============================================================
@@ -1466,13 +1816,17 @@ function startStudy(){
   state.cardIdx = 0;
   state.cards = [...DATA.newWords];
   state.retryQueue = [];
-  state.startTime = Date.now();
+  // ⏱ 공부 시간은 카드 설명을 처음 클릭할 때 시작된다 — beginStudyClock()
+  state.studyStarted = false;
+  state.startTime = 0;
   state.sessionElapsedBase = 0;
   state.xp = 0;
   state.streak = 0;
   state.maxStreak = 0;
   state.perChapterMaxStreak = 0;
-  startTimer();
+  if(state.tickHandle) clearInterval(state.tickHandle);
+  const tv0 = document.getElementById("timerVal");
+  if(tv0) tv0.textContent = "00:00";
   renderCard();
 }
 
@@ -1497,18 +1851,23 @@ function renderCard(){
   const krDetail = w.krDetail || null;
   const usageExamples = w.usageExamples || null;
   const grammarNote = w.grammarNote || null;
+  const lpCard = listenProgress();
+  armExitGuard();
 
   main.innerHTML = `
     <div class="stage">
       <div class="word-counter">단어 <b>${state.cardIdx+1}</b> / ${state.cards.length}${state.retryQueue.length?` <span style="color:var(--accent)">(재학습 ${state.retryQueue.length}개)</span>`:""}</div>
 
+      <div class="listen-counter${lpCard.done>=lpCard.target?" full":""}" id="listenCounter">🔊 청취 <b>${lpCard.done}</b> / ${lpCard.target} · ${lpCard.pct}%</div>
+      ${state.studyStarted ? "" : `<div class="study-clock-hint" id="studyClockHint">⏱ 카드를 탭하거나 🔊 를 누르면 공부 시간이 시작돼요</div>`}
+
       <div class="flipcard" id="flipcard">
         <div class="face front">
           <div class="cefr">${w.cefr || "A1"}</div>
           <div class="pos-row">${(w.pos||[]).map(p=>`<span class="pos-tag">${p}</span>`).join("")}</div>
-          <div class="word">${escape(w.w)}</div>
+          <div class="word" id="cardWord">${escape(w.w)}</div>
           <div class="ph">${escape(w.ph||"")}</div>
-          <button class="speak-btn" id="speakBtn">🔊 발음 듣기</button>
+          <button class="speak-btn" id="speakBtn" data-listen="w:${escape(String(w.id))}">🔊 발음 듣기</button>
           <div class="hint">탭하면 뒤집혀요 ↻</div>
         </div>
         <div class="face back">
@@ -1563,7 +1922,7 @@ function renderCard(){
           ${ex ? `<div class="section">
             <div class="label">✏️ 예문</div>
             <div class="ex-line">
-              <button type="button" class="speak-btn" data-speak="${escape(ex.en)}" title="예문 듣기" aria-label="예문 듣기">🔊</button>
+              <button type="button" class="speak-btn" data-speak="${escape(ex.en)}" data-listen="ex:${escape(String(w.id))}" title="예문 듣기" aria-label="예문 듣기">🔊</button>
               <span class="en">${escape(ex.en)}</span>
               <span class="ko">${escape(ex.ko||"")}</span>
             </div>
@@ -1611,18 +1970,23 @@ function renderCard(){
     </div>
   `;
 
+  fitText(document.getElementById("cardWord"));
   const card = document.getElementById("flipcard");
   card.addEventListener("click", flipCard);
   document.getElementById("speakBtn").addEventListener("click", (e)=>{
     e.stopPropagation();
+    beginStudyClock();
     speak(w.w);
+    markListened("w:" + w.id);
   });
   // 콜로케이션·예문 스피커 버튼 (뒷면)
   card.querySelectorAll(".speak-btn[data-speak]").forEach(btn=>{
     btn.addEventListener("click", (e)=>{
       e.stopPropagation();
+      beginStudyClock();
       const t = btn.getAttribute("data-speak");
       if(t) speak(t);
+      markListened(btn.getAttribute("data-listen"));
     });
   });
   // nav buttons (Previous / Home / Next)
@@ -1638,21 +2002,25 @@ function renderCard(){
 function flipCard(){
   const card = document.getElementById("flipcard");
   if(!card) return;
+  beginStudyClock();
   state.flipped = !state.flipped;
   card.classList.toggle("flipped", state.flipped);
   SFX.cardFlip();
   if(state.flipped){
     const w = state.cards[state.cardIdx];
     speak(w.w);
+    markListened("w:" + w.id);
   }
 }
 
 function navCard(dir){
   if(dir === "home"){
     SFX.cardFlip();
+    if(sessionInProgress()){ showExitGuard(function(){ guardArmed = false; exitToHome(); }); return; }
     renderHome();
     return;
   }
+  beginStudyClock();
   if(dir === "prev"){
     if(state.cardIdx > 0){
       state.cardIdx--;
@@ -1737,88 +2105,169 @@ function parseSentence(s){
   }
   return tokens;
 }
-// 빈칸 두 개 후보 인덱스 뽑기 — [원단어 위치, 그 외 알파벳4자+ 중 랜덤]
-function pickBlanks(tokens, mainWord){
-  const wordIdxs = tokens.map((t,i)=>t.word ? i : -1).filter(i=>i>=0);
-  const mw = normalizeAnswer(mainWord);
-  const stop = new Set(["the","a","an","of","is","are","was","were","be","been","being","to","and","or","in","on","at","for","with","by","from","as","it","its","this","that","these","those","he","she","they","we","you","i","him","her","them","us","my","your","his","their","our","not","no","so","if","but"]);
-  const mainIdx = wordIdxs.find(i => normalizeAnswer(tokens[i].text) === mw);
-  const others = wordIdxs.filter(i => i !== mainIdx);
-  const strong = others.filter(i => tokens[i].text.length >= 4 && !stop.has(tokens[i].text.toLowerCase()));
-  const medium = others.filter(i => tokens[i].text.length >= 3 && !stop.has(tokens[i].text.toLowerCase()));
-  const anyOne = others;
-  shuffle(strong); shuffle(medium); shuffle(anyOne);
-  const picks = [];
-  if(mainIdx !== undefined) picks.push(mainIdx);
-  const secondPool = strong.length ? strong : medium.length ? medium : anyOne;
-  if(secondPool.length){
-    const sec = secondPool.find(i => i !== picks[0]);
-    if(sec !== undefined) picks.push(sec);
+/* ── 심화 출제: 기본단계 카드에서 학습한 표제어를 예문에서 찾아내는 매칭기 ──
+   숙어(drop out, keep ~ in check)·굴절형(drew, got, holds)·
+   자리표시자(sth, sb, to do, -ing)를 모두 처리한다. 못 찾으면 null → 문항 제외. */
+const ADV_IRREG = {
+  be:["am","is","are","was","were","been","being"], have:["has","had","having"],
+  do:["does","did","done"], go:["goes","went","gone"], get:["gets","got","gotten"],
+  give:["gives","gave","given"], take:["takes","took","taken"], make:["makes","made"],
+  come:["comes","came"], draw:["draws","drew","drawn"], hold:["holds","held"],
+  keep:["keeps","kept"], fall:["falls","fell","fallen"], find:["finds","found"],
+  put:["puts"], set:["sets"], let:["lets"], cut:["cuts"], hit:["hits"], shut:["shuts"],
+  read:["reads"], run:["runs","ran"], see:["sees","saw","seen"], sit:["sits","sat"],
+  stand:["stands","stood"], bring:["brings","brought"], buy:["buys","bought"],
+  catch:["catches","caught"], think:["thinks","thought"], tell:["tells","told"],
+  sell:["sells","sold"], feel:["feels","felt"], leave:["leaves","left"],
+  lose:["loses","lost"], meet:["meets","met"], pay:["pays","paid"], say:["says","said"],
+  send:["sends","sent"], speak:["speaks","spoke","spoken"], spend:["spends","spent"],
+  break:["breaks","broke","broken"], choose:["chooses","chose","chosen"],
+  deal:["deals","dealt"], drive:["drives","drove","driven"], eat:["eats","ate","eaten"],
+  fly:["flies","flew","flown"], forget:["forgets","forgot","forgotten"],
+  grow:["grows","grew","grown"], hear:["hears","heard"], know:["knows","knew","known"],
+  lay:["lays","laid"], lead:["leads","led"], mean:["means","meant"],
+  rise:["rises","rose","risen"], show:["shows","showed","shown"],
+  stick:["sticks","stuck"], strike:["strikes","struck"], teach:["teaches","taught"],
+  throw:["throws","threw","thrown"], wear:["wears","wore","worn"], win:["wins","won"],
+  write:["writes","wrote","written"], build:["builds","built"], hang:["hangs","hung"],
+  hide:["hides","hid","hidden"], understand:["understands","understood"],
+  wake:["wakes","woke","woken"], seek:["seeks","sought"], fight:["fights","fought"],
+  bear:["bears","bore","borne"], beat:["beats","beaten"], bind:["binds","bound"],
+  blow:["blows","blew","blown"], cost:["costs"], feed:["feeds","fed"],
+  fit:["fits"], flee:["flees","fled"], forgive:["forgives","forgave","forgiven"],
+  freeze:["freezes","froze","frozen"], lend:["lends","lent"], light:["lights","lit"],
+  mistake:["mistakes","mistook","mistaken"], overcome:["overcomes","overcame"],
+  ride:["rides","rode","ridden"], ring:["rings","rang","rung"],
+  shake:["shakes","shook","shaken"], shoot:["shoots","shot"], sing:["sings","sang","sung"],
+  sink:["sinks","sank","sunk"], sleep:["sleeps","slept"], slide:["slides","slid"],
+  spread:["spreads"], spring:["springs","sprang","sprung"], swear:["swears","swore","sworn"],
+  sweep:["sweeps","swept"], swim:["swims","swam","swum"], swing:["swings","swung"],
+  tear:["tears","tore","torn"], wind:["winds","wound"], withdraw:["withdraws","withdrew","withdrawn"],
+  child:["children"], person:["people"], man:["men"], woman:["women"],
+  foot:["feet"], tooth:["teeth"], mouse:["mice"], goose:["geese"],
+  creep:["creeps","crept"], kneel:["kneels","knelt"], dive:["dives","dove","dived"],
+  cling:["clings","clung"], override:["overrides","overrode","overridden"],
+  weep:["weeps","wept"], leap:["leaps","leapt"], spin:["spins","spun"],
+  dig:["digs","dug"], sting:["stings","stung"], bite:["bites","bit","bitten"],
+  breed:["breeds","bred"], cast:["casts"], burst:["bursts"], thrust:["thrusts"],
+  split:["splits"], spit:["spits","spat"], quit:["quits"], knit:["knits"],
+  shed:["sheds"], rid:["rids"], bid:["bids"], bet:["bets"], upset:["upsets"],
+  broadcast:["broadcasts"], forecast:["forecasts"], hurt:["hurts"],
+  arise:["arises","arose","arisen"], awake:["awakes","awoke","awoken"],
+  bend:["bends","bent"], flee:["flees","fled"], grind:["grinds","ground"],
+  seek:["seeks","sought"], shine:["shines","shone"], shrink:["shrinks","shrank","shrunk"],
+  strive:["strives","strove","striven"], tread:["treads","trod"],
+  undergo:["undergoes","underwent","undergone"], uphold:["upholds","upheld"],
+  steal:["steals","stole","stolen"], fling:["flings","flung"], wring:["wrings","wrung"],
+  stride:["strides","strode","stridden"], string:["strings","strung"],
+  dwell:["dwells","dwelt"], smell:["smells","smelt"], spell:["spells","spelt"],
+  spill:["spills","spilt"], burn:["burns","burnt"], learn:["learns","learnt"]
+};
+const ADV_OPT = new Set(["sth","something","sb","somebody","someone","oneself","ones","one","do","doing","done","ing","ed","a","an","b","x","y","o"]);
+function advForms(base){
+  base = String(base||"").toLowerCase().replace(/[^a-z']/g,"");
+  const s = new Set();
+  if(!base) return s;
+  s.add(base);
+  (ADV_IRREG[base]||[]).forEach(f=>s.add(f));
+  // overtake→overtook, withhold→withheld, become→became 처럼 접두사가 붙은 불규칙
+  if(!ADV_IRREG[base]){
+    for(const stem in ADV_IRREG){
+      if(base.length > stem.length + 1 && base.slice(-stem.length) === stem){
+        const pre = base.slice(0, base.length - stem.length);
+        ADV_IRREG[stem].forEach(f=>s.add(pre + f));
+        break;
+      }
+    }
   }
-  // main 없을 때 두 개 이상 뽑기
-  if(picks.length < 2){
-    const extra = anyOne.find(i => !picks.includes(i));
-    if(extra !== undefined) picks.push(extra);
+  if(base.length >= 2){
+    s.add(base+"s"); s.add(base+"es"); s.add(base+"ed"); s.add(base+"ing"); s.add(base+"d");
+    s.add(base+"'s"); s.add(base+"s'");
+    if(/e$/.test(base)){ const st=base.slice(0,-1); s.add(st+"ing"); s.add(st+"ed"); }
+    if(/[^aeiou]y$/.test(base)){ const st=base.slice(0,-1); s.add(st+"ies"); s.add(st+"ied"); s.add(st+"ier"); s.add(st+"iest"); }
+    if(/(s|x|z|ch|sh)$/.test(base)) s.add(base+"es");
+    if(/[aeiou][bdgklmnprtvz]$/.test(base) && !/[aeiou][aeiou][bdgklmnprtvz]$/.test(base.replace(/qu/g,"k"))){
+      const d = base + base.slice(-1); s.add(d+"ed"); s.add(d+"ing"); s.add(d+"er"); s.add(d+"est");
+    }
   }
-  return picks.slice(0,2).sort((a,b)=>a-b);
+  return s;
 }
+/* 표제어가 문장 어디에 있는지 → 토큰 인덱스 배열, 못 찾으면 null */
+function findTargetSpan(tokens, headword){
+  const wordIdx = tokens.map((t,i)=>t.word ? i : -1).filter(i=>i>=0);
+  const parts = String(headword||"").toLowerCase().split(/[^a-z']+/).filter(Boolean);
+  if(!parts.length) return null;
+  const multi = parts.length > 1;
+  const specs = parts.map(p=>({
+    forms: advForms(p),
+    optional: multi && ADV_OPT.has(p.replace(/[^a-z]/g,""))
+  }));
+  if(specs.every(sp=>sp.optional)) return null;
+  const MAXGAP = 3;
+  const low = wordIdx.map(i=>tokens[i].text.toLowerCase().replace(/[^a-z']/g,""));
+  for(let s = 0; s < wordIdx.length; s++){
+    const hit = [];
+    let pos = s, ok = true;
+    for(const spec of specs){
+      const limit = hit.length ? Math.min(wordIdx.length, pos + 1 + MAXGAP) : Math.min(wordIdx.length, pos + 1);
+      let found = -1;
+      for(let k = pos; k < limit; k++){ if(spec.forms.has(low[k])){ found = k; break; } }
+      if(found < 0){ if(spec.optional) continue; ok = false; break; }
+      hit.push(wordIdx[found]);
+      pos = found + 1;
+    }
+    if(ok && hit.length) return hit;
+  }
+  return null;
+}
+/* 심화 문항 — 기본단계에서 다룬 내용만 출제
+   (1) 콜로케이션 영작 : 카드 뒷면에 노출된 2개까지만
+   (2) 예문 빈칸 채우기 : 학습한 표제어 자리만 빈칸, 위치를 못 찾으면 문항에서 제외
+   ※ 카드에 없던 문장을 쓰는 문법 빈칸(grammar-fill)과
+      학습과 무관한 단어를 뚫던 두 번째 빈칸은 제거되었다. */
 function buildAdvancedPool(){
   const collocPool = [];
   const clozePool  = [];
-  const grammarPool = [];
   for(const w of DATA.newWords){
-    // (1) 콜로케이션 영작
-    if(w.pairs && w.pairs.collocBest){
-      for(const c of w.pairs.collocBest){
-        if(c && c.en && c.ko) collocPool.push({ word:w, mode:"colloc-write", colloc:c });
-      }
+    // (1) 콜로케이션 영작 — 카드 노출분(앞 2개)만
+    const cbs = ((w.pairs && w.pairs.collocBest) || []).slice(0, 2);
+    for(const c of cbs){
+      if(c && c.en && c.ko) collocPool.push({ word:w, mode:"colloc-write", colloc:c });
     }
-    // (2) 예문 빈칸 채우기
+    // (2) 예문 빈칸 — 표제어 자리만
     if(w.ex && w.ex[0] && w.ex[0].en && w.ex[0].ko){
       const tokens = parseSentence(w.ex[0].en);
-      const blankIdxs = pickBlanks(tokens, w.w);
-      if(blankIdxs.length >= 1){
+      const span = findTargetSpan(tokens, w.w);
+      if(span && span.length){
         clozePool.push({
           word:w, mode:"cloze",
           sentence:{ en:w.ex[0].en, ko:w.ex[0].ko },
-          tokens, blankIdxs
+          tokens, blankIdxs: span
         });
       }
     }
-    // (3) 문법 빈칸 채우기
-    if(Array.isArray(w.grammarQuiz)){
-      for(const q of w.grammarQuiz){
-        if(q && q.sentence && q.ko && q.answer){
-          grammarPool.push({ word:w, mode:"grammar-fill", quiz:q });
-        }
-      }
-    }
   }
-  shuffle(collocPool); shuffle(clozePool); shuffle(grammarPool);
+  shuffle(collocPool); shuffle(clozePool);
   const TARGET = 20;
   const picked = [];
-  // 문법 우선 (있으면 최대 8개 or pool의 절반)
-  const gTake = Math.min(grammarPool.length, Math.max(1, Math.min(8, Math.ceil(grammarPool.length / 2))));
-  picked.push(...grammarPool.slice(0, gTake));
-  // 나머지 자리는 콜로/예문 균등
-  const rest = TARGET - picked.length;
-  const cTake = Math.min(collocPool.length, Math.ceil(rest / 2));
-  const zTake = Math.min(clozePool.length, rest - cTake);
-  picked.push(...collocPool.slice(0, cTake));
+  const zTake = Math.min(clozePool.length, Math.ceil(TARGET / 2));
   picked.push(...clozePool.slice(0, zTake));
-  // 부족하면 남은 후보에서 보충
+  const cTake = Math.min(collocPool.length, TARGET - picked.length);
+  picked.push(...collocPool.slice(0, cTake));
   if(picked.length < TARGET){
-    const leftover = [
-      ...grammarPool.slice(gTake),
-      ...collocPool.slice(cTake),
-      ...clozePool.slice(zTake)
-    ];
+    const leftover = [...clozePool.slice(zTake), ...collocPool.slice(cTake)];
     shuffle(leftover);
     picked.push(...leftover.slice(0, TARGET - picked.length));
   }
   shuffle(picked);
   return picked.slice(0, TARGET);
 }
+/* 심화 문항 소리 힌트 — 정답 대상을 그대로 읽어준다 */
+function advHintBtn(text){
+  if(!text) return "";
+  return '<button type="button" class="lis-btn adv-hint" id="advHintBtn" data-speak="' + escape(text) + '">🔊 소리 힌트</button>';
+}
+
 function startAdvanced(){
   state.phase = "quiz";
   state.quizType = "advanced";
@@ -1827,6 +2276,13 @@ function startAdvanced(){
   state.quizCorrect = 0;
   state.quizWrongIds = new Set();
   state.quizWrongItems = [];
+  state.cumTotal = state.quizPool.length;
+  state.cumCorrect = 0;
+  state.roundNo = 1;
+  state.retryCorrect = 0;
+  state.retryTotal = 0;
+  state.submitted = false;
+  state.studyStarted = true;
   state.startTime = Date.now();
   state.sessionElapsedBase = 0;
   state.xp = 0;
@@ -1843,6 +2299,8 @@ function startBasicRetryWrong(){
   if(!wrongPool.length){ renderHome(); return; }
   state.phase = "quiz";
   state.quizType = "basic";
+  state.roundNo++;
+  state.submitted = false;
   state.quizPool = wrongPool;
   state.quizIdx = 0;
   state.quizCorrect = 0;
@@ -1864,6 +2322,8 @@ function startAdvancedRetryWrong(){
   if(!wrongPool.length){ renderHome(); return; }
   state.phase = "quiz";
   state.quizType = "advanced";
+  state.roundNo++;
+  state.submitted = false;
   state.quizPool = wrongPool;
   state.quizIdx = 0;
   state.quizCorrect = 0;
@@ -1882,11 +2342,24 @@ function startAdvancedRetryWrong(){
 
 function startQuiz(){
   state.phase = "quiz";
+  state.quizType = "basic";
   state.quizPool = buildQuizPool();
   state.quizIdx = 0;
   state.quizCorrect = 0;
   state.quizWrongIds = new Set();
   state.quizWrongItems = [];
+  // 플래시카드 시간 확정 → 기본 퀴즈 타이머 시작
+  state.cardElapsed = state.studyStarted ? Math.max(0, Date.now() - state.startTime) : 0;
+  state.studyStarted = true;
+  state.startTime = Date.now();
+  startTimer();
+  state.sessionElapsedBase = 0;
+  state.cumTotal = state.quizPool.length;
+  state.cumCorrect = 0;
+  state.roundNo = 1;
+  state.retryCorrect = 0;
+  state.retryTotal = 0;
+  state.submitted = false;
   renderQuiz();
 }
 
@@ -1895,6 +2368,7 @@ function renderQuiz(){
     finishSession();
     return;
   }
+  armExitGuard();
   state.quizAnswered = false;
   state.quizCurrent = state.quizPool[state.quizIdx];
   renderHeader();
@@ -1922,7 +2396,7 @@ function renderQuiz(){
     promptHTML = `
       <div class="quiz-prompt">
         <div class="label">다음 단어의 뜻은?</div>
-        <div class="qword">${escape(word.w)}</div>
+        <div class="qword" id="quizWord">${escape(word.w)}</div>
         <div class="qph">${escape(word.ph||"")}</div>
       </div>`;
     answerHTML = `
@@ -1972,6 +2446,7 @@ function renderQuiz(){
       <div class="quiz-prompt">
         <div class="label">뜻에 맞는 <b>콜로케이션</b>을 영어로 쓰세요 <span class="prefill-hint">(각 단어 첫 글자 잠금)</span></div>
         <div class="qkr">${escape(c.ko)}</div>
+        ${advHintBtn(c.en)}
       </div>`;
     answerHTML = `
       <div class="input-box">
@@ -1991,6 +2466,7 @@ function renderQuiz(){
       <div class="quiz-prompt cloze-prompt">
         <div class="label">해석에 맞게 <b>${blankIdxs.length}개 빈칸</b>을 채우세요 <span class="prefill-hint">(각 단어 첫 글자 잠금)</span></div>
         <div class="qkr">${escape(sentence.ko)}</div>
+        ${advHintBtn(sentence.en)}
         <div class="cloze-sentence">${sentHTML}</div>
       </div>`;
     answerHTML = `
@@ -2033,6 +2509,12 @@ function renderQuiz(){
   `;
 
   // wire
+  fitText(document.getElementById("quizWord"));
+  const advHint = document.getElementById("advHintBtn");
+  if(advHint) advHint.addEventListener("click", ()=>{
+    const t = advHint.dataset.speak;
+    if(t) speak(t);
+  });
   if(mode === "meaning-mcq" || mode === "word-mcq"){
     document.querySelectorAll(".choice").forEach(btn=>{
       btn.addEventListener("click", ()=> handleChoice(btn));
@@ -2181,13 +2663,22 @@ function finishQuestion(isCorrect){
 function finishSession(){
   state.phase = "result";
   if(state.tickHandle) clearInterval(state.tickHandle);
-  const total = state.quizPool.length;
-  const correct = state.quizCorrect;
-  const pct = Math.round(correct / total * 100);
-  const isPerfect = correct === total;
-  const elapsed = Date.now() - state.startTime + (state.sessionElapsedBase || 0);
-
   const isAdv = state.quizType === "advanced";
+  const roundTotal   = state.quizPool.length;
+  const roundCorrect = state.quizCorrect;
+  // ── 누적 달성률: 최초 라운드 문항 수를 분모로 고정하고 라운드별 정답을 누적 ──
+  if(!state.cumTotal) state.cumTotal = roundTotal;
+  if(state.roundNo > 1){ state.retryTotal += roundTotal; state.retryCorrect += roundCorrect; }
+  state.cumCorrect = Math.min(state.cumCorrect + roundCorrect, state.cumTotal);
+  const total   = state.cumTotal;
+  const correct = state.cumCorrect;
+  const quizPct = total ? Math.round(correct / total * 100) : 0;
+  const isPerfect = correct >= total;
+  const elapsed = Date.now() - state.startTime + (state.sessionElapsedBase || 0);
+  if(isAdv) state.advElapsed = elapsed; else state.basicElapsed = elapsed;
+  // ── 기본단계 성취율 = 문제 정답률×70% + 청취 완료율×30% ──
+  const lp = listenProgress();
+  const pct = isAdv ? quizPct : Math.round(quizPct * BASIC_QUIZ_WEIGHT + lp.pct * BASIC_LISTEN_WEIGHT);
   const clearFlag = isAdv ? "advancedCleared" : "chapterCleared";
   const clearKey  = isAdv ? (KEY+":cleared_adv") : (KEY+":cleared");
   const resultKey = isAdv ? (KEY+":lastResult_adv") : (KEY+":lastResult");
@@ -2217,6 +2708,12 @@ function finishSession(){
   lsSet(XP_GLOBAL_KEY, state.xpTotal);
   lsSet(MAXSTREAK_KEY, state.globalMaxStreak);
   lsSet(resultKey, { date:Date.now(), correct, total, xp:state.xp, elapsed });
+  if(!isAdv){
+    setBasicSummary({ correct:correct, total:total, pct:pct, quizPct:quizPct,
+      listenPct:lp.pct, listenDone:lp.done, listenTarget:lp.target,
+      retryCorrect:state.retryCorrect, retryTotal:state.retryTotal,
+      elapsed:elapsed, cardElapsed:state.cardElapsed||0 });
+  }
 
   // badges
   const earnedBadges = [];
@@ -2239,7 +2736,7 @@ function finishSession(){
       : (isPerfect ? `🎊 ${stageLbl} 무결점 클리어!` : (pct >= 80 ? `🎉 ${stageLbl} 잘했어요!` : pct >= 60 ? `👍 ${stageLbl} 통과!` : "💪 다시 도전!"));
 
   // 심화면 [🎯 심화 다시] + [🏠 홈으로]. 기본이면 [🔁 다시 보기] + (심화 해금 시) [🎯 심화 도전]
-  const canGoAdvanced = !isAdv && state.basicThresholdPassed;
+  const canGoAdvanced = !isAdv && advUnlocked();
   const advGrand = isAdv && pct >= 90;   // 심화 90%+ 특별 축포
   const unlockBanner = newUnlock
     ? `<div style="margin:8px auto 6px;padding:10px 14px;border-radius:var(--radius-md);
@@ -2269,7 +2766,10 @@ function finishSession(){
       <h2>${title}</h2>
       ${grandBanner}
       <div class="score-big">${correct} / ${total}</div>
-      <div class="score-pct">정답률 ${pct}%</div>
+      <div class="score-pct">${isAdv ? "정답률" : "성취율"} ${pct}%</div>
+      ${isAdv ? "" : `<div class="achieve-breakdown">문제 정답률 ${quizPct}% × 70% &nbsp;+&nbsp; 청취 완료율 ${lp.pct}% × 30%${lp.done < lp.target ? ` <b class="warn">· 스피커 ${lp.target - lp.done}개 미청취</b>` : ""}</div>`}
+      ${state.roundNo > 1 ? `<div class="achieve-breakdown">누적 ${state.roundNo}라운드 · 재도전 정답 ${state.retryCorrect}/${state.retryTotal}</div>` : ""}
+      ${quizPct < 100 ? `<div class="retry-nudge">🔁 오답을 다시 맞히면 달성률이 <b>100%까지 누적</b>돼요. (90% 이상이면 다음 단계로 넘어갈 수 있어요)</div>` : ""}
       <div class="score-time">⏱ 소요 시간 <b>${fmtTime(elapsed)}</b></div>
 
       <div class="result-stats">
@@ -2284,13 +2784,18 @@ function finishSession(){
           ${earnedBadges.map((b,i)=>`<span class="badge" style="animation-delay:${i*.15}s"><span class="ic">${b.icon}</span>${escape(b.name)}</span>`).join("")}
         </div>` : ""}
 
-      ${state.quizWrongIds.size ? `<div style="margin:10px 0 14px;color:var(--text-muted);font-size:13px;">
+      ${state.quizWrongIds.size ? `<div class="wrong-words" style="margin:10px 0 14px;color:var(--text-muted);font-size:14px;">
         틀린 단어: <b style="color:var(--danger)">${[...state.quizWrongIds].map(id=>{
           const w = DATA.newWords.find(x=>x.id===id); return w?escape(w.w):"";
         }).filter(Boolean).join(", ")}</b>
       </div>` : ""}
 
       ${unlockBanner}
+
+      <div class="submit-box">
+        <button class="start-btn submit-result" id="submitResultBtn">📤 결과 제출</button>
+        <div class="submit-status" id="submitStatus"></div>
+      </div>
 
       <div class="result-actions">
         ${actionsHTML}
@@ -2360,6 +2865,13 @@ function finishSession(){
     retryWrongBtn.addEventListener("click", ()=>{
       if(isAdv) startAdvancedRetryWrong();
       else startBasicRetryWrong();
+    });
+  }
+  const submitResultBtn = document.getElementById("submitResultBtn");
+  if(submitResultBtn){
+    submitResultBtn.addEventListener("click", ()=>{
+      submitResult({ isAdv:isAdv, correct:correct, total:total, pct:pct, quizPct:quizPct,
+        listenPct:lp.pct, listenDone:lp.done, listenTarget:lp.target, elapsed:elapsed });
     });
   }
 }
@@ -2528,6 +3040,35 @@ function shuffle(arr){
   }
   return arr;
 }
+/* 칸을 넘어가는 긴 단어를 글자 크기를 줄여 한 줄에 맞춘다.
+   단어 중간이 잘리는 일은 없고(word-break:keep-all), 여러 낱말로 된 숙어만
+   띄어쓰기에서 줄바꿈되며 최대 2줄까지 허용한 뒤 그래도 넘치면 더 줄인다. */
+function fitText(el){
+  if(!el || !el.textContent) return;
+  el.style.fontSize = "";
+  const base = parseFloat(getComputedStyle(el).fontSize) || 40;
+  const min  = Math.max(26, Math.round(base * 0.42));
+  const maxLines = el.textContent.trim().split(/\s+/).length > 1 ? 2 : 1;
+  let size = base;
+  for(let i = 0; i < 90; i++){
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || size * 1.15;
+    // line-height가 1.05처럼 빡빡하면 한 줄이어도 scrollHeight가 lineHeight를 넘는다.
+    // 그래서 높이가 아니라 반올림한 "줄 수"로 판정한다.
+    const lines = lh > 0 ? Math.round(el.scrollHeight / lh) : 1;
+    const okW = el.scrollWidth <= el.clientWidth + 1;
+    const okH = lines <= maxLines;
+    if(okW && okH) break;
+    if(size <= min) break;
+    size = Math.max(min, size - 1);
+    el.style.fontSize = size + "px";
+  }
+}
+function refitAll(){
+  fitText(document.getElementById("cardWord"));
+  fitText(document.getElementById("quizWord"));
+}
+window.addEventListener("resize", refitAll);
+window.addEventListener("orientationchange", function(){ setTimeout(refitAll, 120); });
 function escape(s){
   if(s == null) return "";
   return String(s)
@@ -2576,6 +3117,7 @@ document.addEventListener("keydown", e=>{
    BOOT
    ============================================================ */
 function boot(){
+  initStudent();
   fx.init();
   if(state.cbMode) document.body.classList.add("cb-mode");
   renderHome();
